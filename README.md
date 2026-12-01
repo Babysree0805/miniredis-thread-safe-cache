@@ -169,6 +169,7 @@ MINIREDIS_CAPACITY=500 MINIREDIS_PORT=8080 python run.py
 
 | Method | Endpoint | Description | Success Status |
 |---|---|---|---|
+| `GET` | `/` | Service overview and endpoint index | `200 OK` |
 | `GET` | `/health` | Service health check | `200 OK` |
 | `POST` | `/api/keys` | Create or update a key (optional `ttl`) | `201 Created` / `200 OK` |
 | `GET` | `/api/keys/{key}` | Retrieve value for a key | `200 OK` |

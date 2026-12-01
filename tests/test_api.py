@@ -34,6 +34,16 @@ def client(clock: FakeClock):
     return app.test_client()
 
 
+def test_root_index(client) -> None:
+    resp = client.get("/")
+    assert resp.status_code == 200
+    data = resp.get_json()
+    assert data["service"] == "MiniRedis"
+    assert data["status"] == "running"
+    assert "/health" in data["endpoints"]["health"]
+    assert "/api/stats" in data["endpoints"]["stats"]
+
+
 def test_health_check(client) -> None:
     resp = client.get("/health")
     assert resp.status_code == 200

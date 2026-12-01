@@ -23,6 +23,34 @@ def _error_response(message: str, code: str, status_code: int) -> tuple[Response
     return jsonify({"error": message, "code": code}), status_code
 
 
+@api_bp.get("/")
+def index() -> tuple[Response, int]:
+    """Return service overview and available REST endpoints."""
+    return (
+        jsonify(
+            {
+                "service": "MiniRedis",
+                "status": "running",
+                "description": (
+                    "Thread-safe in-memory key-value cache with LRU eviction "
+                    "and TTL expiration."
+                ),
+                "endpoints": {
+                    "health": "GET /health",
+                    "set_key": "POST /api/keys",
+                    "get_key": "GET /api/keys/{key}",
+                    "delete_key": "DELETE /api/keys/{key}",
+                    "key_exists": "GET /api/keys/{key}/exists",
+                    "list_keys": "GET /api/keys",
+                    "clear_keys": "DELETE /api/keys",
+                    "stats": "GET /api/stats",
+                },
+            }
+        ),
+        200,
+    )
+
+
 @api_bp.get("/health")
 def health_check() -> tuple[Response, int]:
     """Return service health status."""
